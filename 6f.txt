@@ -1,0 +1,80 @@
+//6a
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(
+  MaterialApp(
+    home: Center(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [CustomIcon(), SizedBox(width: 8), CustomText()],
+      ),
+    ),
+  ),
+);
+
+class CustomIcon extends StatelessWidget{
+  @override
+  Widget build(BuildContext context){
+    return Icon(Icons.favorite, color: Colors.blue);
+  }
+}
+
+class CustomText extends StatelessWidget{
+  @override
+  Widget build(BuildContext context){
+    return Text(
+      'Custom Widget!',
+      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+    );
+  }
+}
+
+
+
+//6b
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(
+  MaterialApp(
+    theme: ThemeData(
+      primaryColor: Colors.deepPurple,
+      iconTheme: IconThemeData(color: Colors.deepPurple, size: 36),
+      textTheme: TextTheme(
+        bodyMedium: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w200,
+          color: Colors.deepPurple,
+        ),
+      ),
+    ),
+    home: Center(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [CustomIcon(), SizedBox(width: 8), CustomText()],
+      ),
+    ),
+  ),
+);
+
+class CustomIcon extends StatelessWidget{
+  @override
+  Widget build(BuildContext context){
+    return Icon(
+      Icons.star,
+      color: Theme.of(context).iconTheme.color,
+      size: Theme.of(context).iconTheme.size,
+    );
+  }
+}
+
+class CustomText extends StatelessWidget{
+  @override
+  Widget build(BuildContext context){
+    return Text(
+      'Styled by Theme!',
+      style: Theme.of(context).textTheme.bodyMedium,
+    );
+  }
+}
